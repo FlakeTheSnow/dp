@@ -1,0 +1,91 @@
+\documentclass[a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[a-2u]{pdfx} % PDF-A output
+
+\usepackage[a4paper, top=25mm, bottom=30mm, left=30mm, right=25mm]{geometry}
+\usepackage[english,czech]{babel}
+\usepackage[backend=biber,style=iso-authoryear]{biblatex}
+\addbibresource{bibliografie.bib}
+\usepackage{csquotes}
+\usepackage{hyperref}
+\hypersetup{unicode}
+\hypersetup{breaklinks=true}
+\usepackage{graphicx}
+\usepackage{cmap}
+\usepackage{enumitem}
+\setlist{noitemsep}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{tabularx}
+
+% Typography
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\usepackage{setspace}
+	\setstretch{1.5} % Better alterative to \baselinestretch
+%\renewcommand{\baselinestretch}{1.5}
+\frenchspacing
+\usepackage{lmodern}
+
+% Size of title margins
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+	{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+	\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+% Tables
+\setlength{\tabcolsep}{10pt} % Default: 6pt
+\renewcommand{\arraystretch}{1.5} % Default: 1
+
+% Better multiline footnotes
+\usepackage{scrextend}
+\deffootnote[1em]{3em}{1em}{\textsuperscript{\thefootnotemark}}
+\setlength{\footnotesep}{0.5cm}
+\renewcommand{\footnoterule}{\vfill\kern -3pt \hrule width 0.4\columnwidth \kern 2.6pt}
+
+% Source code
+\usepackage{minted}
+\setminted{
+    frame=lines,
+    framesep=2mm,
+    baselinestretch=1.2,
+    fontsize=\footnotesize,
+    linenos
+}
+\renewcommand{\listingscaption}{Kód}
+\renewcommand\listoflistingscaption{Seznam ukázek zdrojového kódu}
+
+\def\Title{Název práce v~čestině}
+\def\TitleEN{Title of the publication in english}
+\def\Author{Autor Práce}
+\def\Study{Studijní program}
+\def\StudyField{Studijní obor}
+\def\Department{Název katedry}
+\def\Supervisor{Vedoucí práce včetně titulů}
+\def\Year{Rok odevzdání}
+\def\Date{Datum odevzdání}
+
+
+\begin{document}
+
+\include{titulka}
+\include{podekovani}
+\include{abstrakt}
+\tableofcontents
+\include{uvod}
+
+\input{kapitoly/lorem}
+\input{kapitoly/ipsum}
+
+\include{zaver}
+
+\newpage
+\printbibliography
+\listoflistings
+
+% OPATŘENÍ DĚKANA Č.: 28/ 2024; Č. j.: UKPedF/540417/2024
+\include{prohlaseni-ai}
+
+\end{document}
