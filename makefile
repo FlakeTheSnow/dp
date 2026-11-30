@@ -2,7 +2,7 @@ PRACE=prace.tex
 
 .PHONY: all clean cleanall vlna remake
 
-all: vlna pdf
+all: vlna pdf clean
 
 pdf:
 	latexmk -quiet -shell-escape -pdflua $(PRACE)

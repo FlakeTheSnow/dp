@@ -1,4 +1,4 @@
-This is a simple thesis template for the LaTeX typesetting system. It is configured to fulfill the [faculty thesis regulations][regulations] and improve on the [official .docx template][template]. The output is also configured to be *PDF/A-2u* compliant.
+Dpilomová práce 
 
 ## Requirements & Building
 
@@ -21,7 +21,7 @@ All make targets:
 | `vlna`     | Run `vlna` for adding Czech & Slovak non-breaking spaces |
 | `remake`   | Runs `cleanall`, `vlna` and `pdf` targets                |
 
-The default make targets are `vlna` and `pdf`.
+The default make targets are `vlna`, `pdf` and `clean`.
 
 ## Resources
 
